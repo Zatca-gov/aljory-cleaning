@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aljurycleaning.com/sitemap.xml
