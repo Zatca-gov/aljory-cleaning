@@ -73,7 +73,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .btn.yellow{background:var(--yellow);color:#1c2b3a;width:100%;padding:14px;font-size:17px;border-radius:12px}
   .btn.yellow:hover{background:var(--yellow-d)}
   .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
-  .hero{background:#0f2a44;color:#fff;padding:64px 0 72px}
+  .hero{background:#0f2a44;color:#fff;padding:110px 0 72px;scroll-margin-top:80px}
   .hero h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
   .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 0 14px}
   .hero p.lead{font-size:19px;color:#e8f0f6;max-width:640px;margin-bottom:26px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
@@ -180,6 +180,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .form-grid{grid-template-columns:1fr}
     section{padding:40px 0}
   }
+
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:8px}
+  .svc-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(15,42,68,.07);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .svc-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,42,68,.13)}
+  .svc-card img{width:100%;height:160px;object-fit:cover;display:block;background:#dfe7ee}
+  .svc-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .svc-body h3{font-size:16px;color:var(--navy);line-height:1.35}
+  .svc-body h3 a{color:var(--navy);text-decoration:none}
+  .svc-body h3 a:hover{color:var(--teal)}
+  .svc-price{font-weight:800;color:var(--teal);font-size:16px}
+  .svc-price span{font-weight:500;color:var(--muted);font-size:13px}
+  .svc-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+  .svc-actions .btn{flex:1;text-align:center;padding:10px 8px;font-size:14px}
+  .svc-actions .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
 </style>
 </head>
 <body>
@@ -243,9 +257,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <h2 style="text-align:center">Cleaning &amp; Maintenance Services in Abu Dhabi</h2>
       <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Book a cleaning service, AC service, plumber, painter, tiling, carpentry, electrical and building maintenance in Abu Dhabi:</p>
-      <div class="grid" id="service-grid"><!-- service cards are rendered by JS --></div>
+      <div class="svc-grid" id="service-grid">
+<article class="svc-card"><a href="/services/cleaning-service/"><img src="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=800&q=80&auto=format&fit=crop" alt="Cleaning Service in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/cleaning-service/">Cleaning Service in Abu Dhabi</a></h3><p class="svc-price">AED 30 <span>per hour in city · AED 40 out</span></p><div class="svc-actions"><button type="button" class="btn" data-book="buildings-cleaning">Book now</button><a class="btn ghost" href="/services/cleaning-service/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/tiling-works/"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80&auto=format&fit=crop" alt="Tiling Services in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/tiling-works/">Tiling Services in Abu Dhabi</a></h3><p class="svc-price">AED 30</p><div class="svc-actions"><button type="button" class="btn" data-book="floor-wall-tiling">Book now</button><a class="btn ghost" href="/services/tiling-works/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/plumbing-services/"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&q=80&auto=format&fit=crop" alt="Plumber in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/plumbing-services/">Plumber in Abu Dhabi</a></h3><p class="svc-price">AED 30</p><div class="svc-actions"><button type="button" class="btn" data-book="plumbing-sanitary">Book now</button><a class="btn ghost" href="/services/plumbing-services/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/false-ceiling-installation/"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80&auto=format&fit=crop" alt="False Ceiling Installation in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/false-ceiling-installation/">False Ceiling Installation in Abu Dhabi</a></h3><p class="svc-price">Price on request</p><div class="svc-actions"><button type="button" class="btn" data-book="false-ceiling">Book now</button><a class="btn ghost" href="/services/false-ceiling-installation/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/ac-service-maintenance/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/5085Installation_of_air_conditioners_in_the_Philippines_01.jpg/960px-5085Installation_of_air_conditioners_in_the_Philippines_01.jpg" alt="AC Service &amp; Maintenance in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/ac-service-maintenance/">AC Service &amp; Maintenance in Abu Dhabi</a></h3><p class="svc-price">AED 30</p><div class="svc-actions"><button type="button" class="btn" data-book="air-conditioning">Book now</button><a class="btn ghost" href="/services/ac-service-maintenance/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/carpentry-wood-flooring/"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop" alt="Carpentry &amp; Wood Flooring in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/carpentry-wood-flooring/">Carpentry &amp; Wood Flooring in Abu Dhabi</a></h3><p class="svc-price">AED 30</p><div class="svc-actions"><button type="button" class="btn" data-book="carpentry-flooring">Book now</button><a class="btn ghost" href="/services/carpentry-wood-flooring/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/wallpaper-fixing/"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80&auto=format&fit=crop" alt="Wallpaper Fixing in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/wallpaper-fixing/">Wallpaper Fixing in Abu Dhabi</a></h3><p class="svc-price">AED 30</p><div class="svc-actions"><button type="button" class="btn" data-book="wallpaper-fixing">Book now</button><a class="btn ghost" href="/services/wallpaper-fixing/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/plaster-works/"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80&auto=format&fit=crop" alt="Plaster Works in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/plaster-works/">Plaster Works in Abu Dhabi</a></h3><p class="svc-price">Price on request</p><div class="svc-actions"><button type="button" class="btn" data-book="plaster-works">Book now</button><a class="btn ghost" href="/services/plaster-works/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/painting-services/"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80&auto=format&fit=crop" alt="Painting Services in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/painting-services/">Painting Services in Abu Dhabi</a></h3><p class="svc-price">AED 30</p><div class="svc-actions"><button type="button" class="btn" data-book="painting-contracting">Book now</button><a class="btn ghost" href="/services/painting-services/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/electrical-maintenance/"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80&auto=format&fit=crop" alt="Electrician in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/electrical-maintenance/">Electrician in Abu Dhabi</a></h3><p class="svc-price">AED 30</p><div class="svc-actions"><button type="button" class="btn" data-book="electrical-fittings">Book now</button><a class="btn ghost" href="/services/electrical-maintenance/">Details</a></div></div></article>
+<article class="svc-card"><a href="/services/electromechanical-maintenance/"><img src="images/electromechanical.jpg" alt="Electromechanical Maintenance in Abu Dhabi — Aljory Cleaning and Maintenance" loading="lazy"></a><div class="svc-body"><h3><a href="/services/electromechanical-maintenance/">Electromechanical Maintenance in Abu Dhabi</a></h3><p class="svc-price">Price on request</p><div class="svc-actions"><button type="button" class="btn" data-book="electromechanical">Book now</button><a class="btn ghost" href="/services/electromechanical-maintenance/">Details</a></div></div></article>
+</div>
       <p class="sub" style="text-align:center;margin:18px auto 0;font-size:14px">Tap a service to see its price and book it.</p>
-      <p class="sub" style="text-align:center;margin:14px auto 0;font-size:14px"><a href="/services/cleaning-service/">Cleaning Service in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/tiling-works/">Tiling Services in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/plumbing-services/">Plumber in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/false-ceiling-installation/">False Ceiling Installation in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/ac-service-maintenance/">AC Service &amp; Maintenance in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/carpentry-wood-flooring/">Carpentry &amp; Wood Flooring in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/wallpaper-fixing/">Wallpaper Fixing in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/plaster-works/">Plaster Works in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/painting-services/">Painting Services in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/electrical-maintenance/">Electrician in Abu Dhabi</a> &nbsp;|&nbsp; <a href="/services/electromechanical-maintenance/">Electromechanical Maintenance in Abu Dhabi</a></p>
     </div>
   </section>
 
@@ -547,19 +572,7 @@ var state = null;
 
 function money(n){ return 'AED ' + n.toFixed(2); }
 
-// ---- Render service grid (clicking a card opens its booking page) ----
-(function renderGrid(){
-  var grid = document.getElementById('service-grid');
-  SERVICES.forEach(function(s){
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'card'; b.setAttribute('data-service', s.id);
-    // Card shows only the photo and the service name (desc/price stay in the
-    // booking page, which opens when the card is tapped).
-    b.innerHTML = '<img class="card-img" src="'+s.img+'" alt="'+s.name+' in Abu Dhabi — Aljory Cleaning and Maintenance'" loading="lazy" onerror="this.style.display=\'none\'"><div class="card-body"><h3>'+s.name+'</h3></div>';
-    b.addEventListener('click', function(){ openBooking(s.id); });
-    grid.appendChild(b);
-  });
-})();
+document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener('click', function(){ openBooking(b.getAttribute('data-book')); }); });
 
 function currentRate(){
   if (!state || state.svc.rate == null) return null;
