@@ -29,9 +29,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="favicon.png">
 <style>
   :root{
-    --navy:#0f2a44; --navy2:#163a5c; --teal:#0e8a7b; --teal-light:#e6f4f1;
-    --sand:#c6a15b; --ink:#1c2b3a; --muted:#5a6b7c; --line:#dfe7ee; --bg:#f6f8fa; --white:#fff;
-    --yellow:#f5c518; --yellow-d:#e0ae00;
+    --navy:#0f2b6c; --navy2:#164698; --teal:#16499c; --teal-light:#e3f0fd;
+    --sand:#5fa7ef; --ink:#12294d; --muted:#4d6690; --line:#d6e6f7; --bg:#f2f7fd; --white:#fff;
+    --yellow:#5fa7ef; --yellow-d:#3d8de0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
@@ -42,16 +42,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
   .brand-logo{background:transparent;border-radius:0;padding:0;display:inline-flex;align-items:center}
   .brand-logo img{height:44px;width:auto;display:block}
-  .hero-logo{background:transparent;border-radius:0;padding:0;display:inline-block;margin-bottom:22px}
+  .hero-logo{background:#fff;border-radius:14px;padding:10px 16px;display:inline-block;margin-bottom:22px}
   .hero-logo img{height:64px;width:auto;display:block}
   /* ---- Hero video banner: three rotating videos (cleaning, maintenance,
      electrician), muted autoplay, dark overlay so the logo and heading stay
      clearly visible over the videos. ---- */
-  .hero{position:relative;overflow:hidden;background:#0f2a44}
+  .hero{position:relative;overflow:hidden;background:#0f2b6c}
   .hero-videos{position:absolute;inset:0;z-index:0}
   .hero-videos video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
   .hero-videos video.active{opacity:1}
-  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,42,68,.55) 0%,rgba(15,42,68,.65) 100%)}
+  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,43,108,.55) 0%,rgba(15,43,108,.65) 100%)}
   .hero .wrap{position:relative;z-index:2}
   .hero-video-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
   .hero-video-nav button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
@@ -63,25 +63,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .booking-logo{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:inline-flex;align-items:center;margin-bottom:14px}
   .booking-logo img{height:32px;width:auto;display:block}
   .brand b{font-size:19px;letter-spacing:.2px}
-  .brand small{display:block;font-size:12px;color:#bcd2e0;font-weight:400}
+  .brand small{display:block;font-size:12px;color:#b9d4f5;font-weight:400}
   .nav-links{display:flex;gap:20px;align-items:center}
   .nav-links a{color:var(--navy);text-decoration:none;font-size:15px}
   .nav-links a:hover{color:var(--teal)}
   .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;border:0;cursor:pointer;font-size:16px}
-  .btn:hover{background:#0b7265}
-  .btn.gold{background:var(--sand);color:#1c2b3a}
-  .btn.gold:hover{background:#b8934d}
+  .btn:hover{background:#0f2b6c}
+  .btn.gold{background:var(--sand);color:#12294d}
+  .btn.gold:hover{background:#3d8de0}
   .btn.small{padding:9px 16px;font-size:14px}
-  .btn.yellow{background:var(--yellow);color:#1c2b3a;width:100%;padding:14px;font-size:17px;border-radius:12px}
+  .btn.yellow{background:var(--yellow);color:#12294d;width:100%;padding:14px;font-size:17px;border-radius:12px}
   .btn.yellow:hover{background:var(--yellow-d)}
   .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
-  .hero{background:#0f2a44;color:#fff;padding:110px 0 72px;scroll-margin-top:80px}
+  .hero{background:#0f2b6c;color:#fff;padding:110px 0 72px;scroll-margin-top:80px}
   .hero h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
   .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 0 14px}
-  .hero p.lead{font-size:19px;color:#e8f0f6;max-width:640px;margin-bottom:26px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .hero p.lead{font-size:19px;color:#e6f1fd;max-width:640px;margin-bottom:26px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero-note{margin-top:18px;color:#c8dbe8;font-size:14px}
-  .location-box{background:#fff;border-radius:14px;padding:18px 20px;max-width:640px;margin:0 auto 26px;text-align:left;color:var(--ink);box-shadow:0 8px 30px rgba(15,42,68,.12)}
+  .hero-note{margin-top:18px;color:#c4dcf8;font-size:14px}
+  .location-box{background:#fff;border-radius:14px;padding:18px 20px;max-width:640px;margin:0 auto 26px;text-align:left;color:var(--ink);box-shadow:0 8px 30px rgba(15,43,108,.12)}
   .location-box label{font-size:15px;font-weight:700;color:var(--navy);display:block;margin-bottom:10px}
   .location-row{display:flex;gap:10px}
   .location-row input{flex:1}
@@ -98,7 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .card{background:#fff;border:0;border-radius:0;padding:0;overflow:visible;cursor:pointer;text-align:center;font:inherit;color:inherit;width:100%;display:flex;flex-direction:column}
   .card:hover{border-color:transparent;box-shadow:none}
   .card:hover .card-img{opacity:.92}
-  .card-img{width:100%;height:150px;object-fit:cover;flex-shrink:0;display:block;background:#dfe7ee;border-radius:8px}
+  .card-img{width:100%;height:150px;object-fit:cover;flex-shrink:0;display:block;background:#d6e6f7;border-radius:8px}
   .card-body{padding:12px 4px 0;text-align:center;flex:1;display:flex;align-items:flex-start;justify-content:center}
   .card h3{font-size:15px;font-weight:500;color:#222;margin-bottom:0;line-height:1.35}
   /* 11th card sits centred in the third row (5 + 5 + 1). */
@@ -123,9 +123,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
   .contact-card{background:var(--navy);color:#fff;border-radius:14px;padding:24px}
   .contact-card h3{margin-bottom:6px}
-  .contact-card p{color:#c8dbe8}
+  .contact-card p{color:#c4dcf8}
   .contact-card a{color:#fff;font-weight:700}
-  footer{background:var(--navy);color:#a9c4d6;padding:28px 0;font-size:14px}
+  footer{background:var(--navy);color:#a9c8f0;padding:28px 0;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   /* ---- Booking page (Step 1 of 4 layout, same as live site) ---- */
   #booking-view{display:none;padding:32px 0 56px}
@@ -143,29 +143,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .price-row b{white-space:nowrap}
   .price-note{font-size:13px;color:var(--muted);margin-top:10px}
   .pill-row{display:flex;gap:10px;flex-wrap:wrap}
-  .pill{border:1.5px solid #c8d4de;background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
+  .pill{border:1.5px solid #c3d9f2;background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
   .pill:hover{border-color:var(--teal)}
   .pill.active{background:var(--teal-light);border-color:var(--teal);color:var(--teal);font-weight:700}
   .num-row{display:flex;gap:8px;flex-wrap:wrap}
   .day-row{display:flex;gap:10px;flex-wrap:wrap}
-  .day-chip{width:64px;border:1.5px solid #c8d4de;background:#fff;border-radius:12px;padding:10px 0;font:inherit;cursor:pointer;text-align:center}
+  .day-chip{width:64px;border:1.5px solid #c3d9f2;background:#fff;border-radius:12px;padding:10px 0;font:inherit;cursor:pointer;text-align:center}
   .day-chip b{display:block;font-size:17px;color:var(--navy)}
   .day-chip span{font-size:13px;color:var(--muted)}
   .day-chip:hover{border-color:var(--teal)}
   .day-chip.active{background:var(--teal-light);border-color:var(--teal)}
   .day-chip.active b,.day-chip.active span{color:var(--teal)}
   .slot-row{display:flex;gap:10px;flex-wrap:wrap}
-  .slot{border:1.5px solid #c8d4de;background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
+  .slot{border:1.5px solid #c3d9f2;background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
   .slot:hover{border-color:var(--teal)}
   .slot.active{background:var(--teal-light);border-color:var(--teal);color:var(--teal);font-weight:700}
-  .num{width:42px;height:42px;border-radius:50%;border:1.5px solid #c8d4de;background:#fff;font:inherit;font-size:15px;cursor:pointer}
+  .num{width:42px;height:42px;border-radius:50%;border:1.5px solid #c3d9f2;background:#fff;font:inherit;font-size:15px;cursor:pointer}
   .num:hover{border-color:var(--teal)}
   .num.active{background:var(--teal-light);border-color:var(--teal);color:var(--teal);font-weight:700}
   .field-label{font-size:15px;font-weight:700;color:var(--navy);display:block;margin-bottom:10px}
   .field-label .q{color:var(--muted);font-weight:400}
-  input,select,textarea{width:100%;padding:12px;border:1px solid #c8d4de;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+  input,select,textarea{width:100%;padding:12px;border:1px solid #c3d9f2;border-radius:10px;font:inherit;font-size:15px;background:#fff}
   textarea{resize:vertical;min-height:90px}
-  .fuel-note{background:#e8f4fd;border-radius:10px;padding:12px 14px;font-size:14px;color:#24506e;margin-top:14px}
+  .fuel-note{background:#e8f4fd;border-radius:10px;padding:12px 14px;font-size:14px;color:#164698;margin-top:14px}
   .detail-row,.sum-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}
   .detail-row span:first-child{color:var(--muted)}
   .sum-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;color:var(--navy);font-size:17px}
@@ -184,9 +184,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:8px}
-  .svc-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(15,42,68,.07);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-  .svc-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,42,68,.13)}
-  .svc-card img{width:100%;height:160px;object-fit:cover;display:block;background:#dfe7ee}
+  .svc-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(15,43,108,.07);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .svc-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,43,108,.13)}
+  .svc-card img{width:100%;height:160px;object-fit:cover;display:block;background:#d6e6f7}
   .svc-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
   .svc-body h3{font-size:16px;color:var(--navy);line-height:1.35}
   .svc-body h3 a{color:var(--navy);text-decoration:none}
@@ -208,7 +208,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header>
   <div class="nav">
     <a class="brand" href="#top" id="brand-home" aria-label="Aljory Cleaning Services — home">
-      <span class="brand-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
+      <span class="brand-logo"><img src="logo.png" alt="Madina Aljory Cleaning & Maintenance"></span>
     </a>
     <nav class="nav-links">
       <a href="#services" class="nav-home">Services</a>
@@ -232,7 +232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="wrap" style="text-align:center">
-      <span class="hero-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
+      <span class="hero-logo"><img src="logo.png" alt="Madina Aljory Cleaning & Maintenance"></span>
       <h1 style="max-width:760px;margin:0 auto 22px">Cleaning Services in Abu Dhabi for Homes &amp; Buildings</h1>
       <div class="location-box">
         <label for="hero-location">Where would you like to receive your service?</label>
@@ -316,7 +316,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="contact">
     <div class="wrap">
-      <span class="contact-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
+      <span class="contact-logo"><img src="logo.png" alt="Madina Aljory Cleaning & Maintenance"></span>
       <h2>Contact us</h2>
       <p class="sub">Questions or a booking? Message us on WhatsApp or send an email.</p>
       <div class="contact-cards">
@@ -339,7 +339,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="booking-view">
   <div class="wrap">
     <button class="back-link" id="back-to-services" type="button">&#8592; All services</button>
-    <span class="booking-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
+    <span class="booking-logo"><img src="logo.png" alt="Madina Aljory Cleaning & Maintenance"></span>
     <p class="step-label" id="bv-step-label">Step 1 of 4</p>
     <h2 class="booking-title" id="bv-title"></h2>
     <p class="booking-sub" id="bv-subtitle"></p>
@@ -483,10 +483,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer>
   <div class="wrap" style="flex-direction:column;align-items:flex-start">
-    <span class="footer-logo"><img src="logo.png" alt="Aljory Cleaning and Maintenance"></span>
+    <span class="footer-logo"><img src="logo.png" alt="Madina Aljory Cleaning & Maintenance"></span>
     <span>© 2026 Aljory Cleaning — Cleaning &amp; Building Maintenance, Abu Dhabi.</span>
-    <span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/" style="color:#a9c4d6">Home</a><a href="#services" style="color:#a9c4d6">Services</a><a href="/blog/" style="color:#a9c4d6">Blog</a><a href="/faq/" style="color:#a9c4d6">FAQ</a><a href="#contact" style="color:#a9c4d6">Contact</a></span>
-    <span>WhatsApp +971 50 383 6250 &nbsp;|&nbsp; <a href="mailto:info@aljurycleaning.com" style="color:#a9c4d6">info@aljurycleaning.com</a></span>
+    <span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/" style="color:#a9c8f0">Home</a><a href="#services" style="color:#a9c8f0">Services</a><a href="/blog/" style="color:#a9c8f0">Blog</a><a href="/faq/" style="color:#a9c8f0">FAQ</a><a href="#contact" style="color:#a9c8f0">Contact</a></span>
+    <span>WhatsApp +971 50 383 6250 &nbsp;|&nbsp; <a href="mailto:info@aljurycleaning.com" style="color:#a9c8f0">info@aljurycleaning.com</a></span>
   </div>
 </footer>
 
