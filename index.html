@@ -135,6 +135,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .contact-form textarea{min-height:110px;resize:vertical}
   .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid var(--sand);border-color:var(--teal)}
   .contact-form .btn{width:100%;margin-top:18px;padding:15px;font-size:17px}
+  .contact-form .btn.whatsapp{background:#fff;color:var(--navy);border:1.5px solid var(--teal);margin-top:10px}
+  .contact-form .btn:disabled{opacity:.65;cursor:wait}
+  .cf-status{margin:14px 0 0!important;font-weight:700}
+  .cf-status.success{color:#137333}
+  .cf-status.error{color:#b3261e}
   @media(max-width:640px){.contact-form-grid{grid-template-columns:1fr}.contact-form{padding:20px}}
   footer{background:var(--navy);color:#a9c8f0;padding:28px 0;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -339,12 +344,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="contact-card">
           <h3>Email</h3>
           <p>For enquiries and bookings.</p>
-          <p><a href="mailto:info@aljurycleaning.com">info@aljurycleaning.com</a></p>
+          <p><a href="mailto:info@madinaaljory.com">info@madinaaljory.com</a></p>
         </div>
       </div>
       <form class="contact-form" id="contact-form">
         <h3>Send us a message</h3>
-        <p>Fill in your details and we will reply on WhatsApp.</p>
+        <p>Fill in your details and your enquiry will be emailed to info@madinaaljory.com.</p>
         <div class="contact-form-grid">
           <label>Your name<input type="text" id="cf-name" required placeholder="Full name" autocomplete="name"></label>
           <label>Phone number<input type="tel" id="cf-phone" required placeholder="05x xxx xxxx" autocomplete="tel"></label>
@@ -367,7 +372,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </label>
           <label class="full">Message<textarea id="cf-message" placeholder="Tell us what you need, your area in Abu Dhabi, and your preferred day/time."></textarea></label>
         </div>
-        <button class="btn" type="submit">Send on WhatsApp</button>
+        <button class="btn" type="submit" id="cf-submit">Send Message</button>
+        <button class="btn whatsapp" type="button" id="cf-whatsapp">Send on WhatsApp</button>
+        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -831,18 +838,70 @@ document.getElementById('bv-confirm3').addEventListener('click', function(){
   window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
 });
 
-// Contact form: opens WhatsApp with the enquiry prefilled. Nothing is saved.
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
+// Contact form: lead is emailed to info@madinaaljory.com via FormSubmit.
+// WhatsApp stays as a separate button. Mailto is the fallback if sending fails.
+function contactLead() {
+  return {
+    name: document.getElementById('cf-name').value.trim(),
+    phone: document.getElementById('cf-phone').value.trim(),
+    service: document.getElementById('cf-service').value,
+    message: document.getElementById('cf-message').value.trim()
+  };
+}
+document.getElementById('cf-whatsapp').addEventListener('click', function () {
+  var form = document.getElementById('contact-form');
+  if (!form.reportValidity()) return;
+  var lead = contactLead();
   var lines = [
     'Hello Madina Aljory, I would like to enquire.',
-    'Name: ' + document.getElementById('cf-name').value.trim(),
-    'Phone: ' + document.getElementById('cf-phone').value.trim(),
-    'Service: ' + document.getElementById('cf-service').value
+    'Name: ' + lead.name,
+    'Phone: ' + lead.phone,
+    'Service: ' + lead.service
   ];
-  var msg = document.getElementById('cf-message').value.trim();
-  if (msg) lines.push('Message: ' + msg);
+  if (lead.message) lines.push('Message: ' + lead.message);
   window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
+});
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  var lead = contactLead();
+  var btn = document.getElementById('cf-submit');
+  var status = document.getElementById('cf-status');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.className = 'cf-status';
+  status.textContent = '';
+  fetch('https://formsubmit.co/ajax/info@madinaaljory.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      Name: lead.name,
+      Phone: lead.phone,
+      Service: lead.service,
+      Message: lead.message || '-',
+      _subject: 'New website lead - ' + lead.service + ' - ' + lead.name,
+      _template: 'table',
+      _captcha: 'false'
+    })
+  }).then(function (res) {
+    if (!res.ok) throw new Error('send failed');
+    return res.json();
+  }).then(function () {
+    status.className = 'cf-status success';
+    status.textContent = 'Thank you! Your message has been sent. We will contact you soon.';
+    form.reset();
+  }).catch(function () {
+    var body = 'Name: ' + lead.name + '\nPhone: ' + lead.phone +
+      '\nService: ' + lead.service + '\nMessage: ' + (lead.message || '-');
+    status.className = 'cf-status error';
+    status.textContent = 'Sending failed. Opening your email app instead...';
+    window.location.href = 'mailto:info@madinaaljory.com?subject=' +
+      encodeURIComponent('New website lead - ' + lead.service) +
+      '&body=' + encodeURIComponent(body);
+  }).finally(function () {
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+  });
 });
 
 // ---- Hero banner videos: rotate cleaning -> maintenance -> electrician,
