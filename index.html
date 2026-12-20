@@ -372,7 +372,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </label>
           <label class="full">Message<textarea id="cf-message" placeholder="Tell us what you need, your area in Abu Dhabi, and your preferred day/time."></textarea></label>
         </div>
-        <button class="btn" type="submit" id="cf-submit">Send Message</button>
+        <button class="btn" type="button" id="cf-submit">Send Message</button>
         <button class="btn whatsapp" type="button" id="cf-whatsapp">Send on WhatsApp</button>
         <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
       </form>
@@ -861,9 +861,14 @@ document.getElementById('cf-whatsapp').addEventListener('click', function () {
   if (lead.message) lines.push('Message: ' + lead.message);
   window.open(WA + encodeURIComponent(lines.join('\n')), '_blank');
 });
+// Only the Send Message button sends the lead. Selecting a service (or
+// pressing Enter in a field) must never submit the form.
 document.getElementById('contact-form').addEventListener('submit', function (e) {
   e.preventDefault();
-  var form = e.target;
+});
+document.getElementById('cf-submit').addEventListener('click', function () {
+  var form = document.getElementById('contact-form');
+  if (!form.reportValidity()) return;
   var lead = contactLead();
   var btn = document.getElementById('cf-submit');
   var status = document.getElementById('cf-status');
