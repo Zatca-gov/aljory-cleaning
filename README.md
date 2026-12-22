@@ -3,7 +3,7 @@
 Aljory Cleaning Services — cleaning and maintenance bookings in Abu Dhabi.
 
 Book tiling, plumbing, painting, cleaning and maintenance, all in Abu Dhabi only.
-Bookings are confirmed on WhatsApp to +971 50 383 6250, or by email to info@aljurycleaning.com.
+Bookings are confirmed on WhatsApp to +971 50 383 6250, or by email to info@madinaaljory.com.
 
 ## Services (11)
 
