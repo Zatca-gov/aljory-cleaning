@@ -543,15 +543,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 // ---------------------------------------------------------------------------
-// Prices — read from the live Aljory site (https://aljory-cleaning.vercel.app)
-// on 2026-12-03, booking page for each service, fetched as text only.
-// - Cleaning Service: full price list verified on its booking page.
-// - Tiling, Plumbing, AC, Carpentry, Wallpaper, Painting, Electrical:
-//   live text fetch showed only "Price: 30 AED" — no breakdown, no promo,
-//   no materials price. Rate AED 30 is used for the total, as listed.
-// - False Ceiling, Plaster, Electromechanical: booking pages returned no
-//   extractable content, so NO price was verified — price on request.
-// Do not invent prices for those three.
+// Prices — per Sameer 2026-12-22: only Cleaning has a fixed price
+// (AED 30/hr in city, AED 40/hr out of city, materials AED 5).
+// All other services have NO fixed price: rate null, customer calls or
+// WhatsApps +971 50 383 6250 for their price. Do not add prices for them.
 // ---------------------------------------------------------------------------
 var SERVICES = [
   { id:'buildings-cleaning', img:'https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=800&q=80&auto=format&fit=crop', icon:'B', name:'Cleaning Service',
@@ -562,55 +557,48 @@ var SERVICES = [
     fuelNote:true },
   { id:'floor-wall-tiling', img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80&auto=format&fit=crop', icon:'T', name:'Floor & Wall Tiling Works',
     desc:'Floor and wall tiling for kitchens, bathrooms and other rooms, fitted neatly and finished properly.',
-    rate:30, outRate:null, materials:null,
-    priceList:[['Service price','AED 30']],
-    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'plumbing-sanitary', img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&q=80&auto=format&fit=crop', icon:'P', name:'Plumbing & Sanitary Installation',
     desc:'Plumbing and sanitary work — taps, sinks, toilets and water fittings, installed and repaired.',
-    rate:30, outRate:null, materials:null,
-    priceList:[['Service price','AED 30']],
-    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'false-ceiling', img:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80&auto=format&fit=crop', icon:'F', name:'False Ceiling & Light Partitions Installation',
     desc:'False ceilings and light partitions, installed to give rooms a clean, finished look.',
     rate:null, outRate:null, materials:null,
-    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'air-conditioning', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/5085Installation_of_air_conditioners_in_the_Philippines_01.jpg/960px-5085Installation_of_air_conditioners_in_the_Philippines_01.jpg', icon:'A', name:'Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance',
     desc:'Installation and maintenance of air conditioning, ventilation and air filtration systems, so they run clean and cool.',
-    rate:30, outRate:null, materials:null,
-    priceList:[['Service price','AED 30']],
-    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'carpentry-flooring', img:'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop', icon:'C', name:'Carpentry & wood Flooring Works',
     desc:'Carpentry and wood flooring — repairs, fittings, shelves and wood floors for your home.',
-    rate:30, outRate:null, materials:null,
-    priceList:[['Service price','AED 30']],
-    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'wallpaper-fixing', img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80&auto=format&fit=crop', icon:'W', name:'Wallpaper Fixing Works',
     desc:'Wallpaper fixing for homes and buildings, hung neatly for a fresh finish.',
-    rate:30, outRate:null, materials:null,
-    priceList:[['Service price','AED 30']],
-    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'plaster-works', img:'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80&auto=format&fit=crop', icon:'Pl', name:'Plaster Works',
     desc:'Plaster work for walls and ceilings, prepared and finished smoothly.',
     rate:null, outRate:null, materials:null,
-    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'painting-contracting', img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80&auto=format&fit=crop', icon:'Pa', name:'Painting Contracting',
     desc:'Interior and exterior painting for homes and buildings, with neat preparation and a clean finish.',
-    rate:30, outRate:null, materials:null,
-    priceList:[['Service price','AED 30']],
-    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'electrical-fittings', img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80&auto=format&fit=crop', icon:'E', name:'Electrical Fittings & Fixtures Repairing & Maintenance',
     desc:'Repair and maintenance of electrical fittings and fixtures — lights, switches, sockets and fittings, done safely.',
-    rate:30, outRate:null, materials:null,
-    priceList:[['Service price','AED 30']],
-    priceNote:'Live site lists "Price: 30 AED" for this service — no in-city / out-of-city split and no materials price shown.',
+    rate:null, outRate:null, materials:null,
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false },
   { id:'electromechanical', img:'images/electromechanical.jpg', icon:'M', name:'Electromechanical Equipment Installation and Maintenance',
     // Photo: engineer working on electromechanical equipment, by ThisisEngineering
@@ -618,7 +606,7 @@ var SERVICES = [
     // images/electromechanical.jpg — distinct from the Plumbing card photo.
     desc:'Installation and maintenance of electromechanical equipment for homes and buildings.',
     rate:null, outRate:null, materials:null,
-    priceList:[], priceNote:'Price on request — the live booking page for this service did not load, so no price was verified. Confirm the price on WhatsApp.',
+    priceList:[], priceNote:'Call or WhatsApp +971 50 383 6250 for your price.',
     fuelNote:false }
 ];
 
@@ -659,7 +647,7 @@ function updateSummary(){
 
   var sum = document.getElementById('bv-summary');
   if (rate == null) {
-    sum.innerHTML = '<div class="sum-row"><span>Price</span><b>Price on request</b></div>'
+    sum.innerHTML = '<div class="sum-row"><span>Price</span><b>Call or WhatsApp for price</b></div>'
       + '<div class="sum-row"><span>' + state.hours + ' hours x ' + state.pros + '</span><span>To be confirmed</span></div>'
       + '<div class="sum-row total"><span>Total</span><span>To be confirmed on WhatsApp</span></div>';
     var sum2a = document.getElementById('bv-summary2');
@@ -752,7 +740,7 @@ function openBooking(id){
   var pl = document.getElementById('bv-price-list');
   pl.innerHTML = svc.priceList.length
     ? svc.priceList.map(function(r){ return '<div class="price-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('')
-    : '<div class="price-row"><span>Price</span><b>Price on request</b></div>';
+    : '<div class="price-row"><span>Price</span><b>Call or WhatsApp for price</b></div>';
   document.getElementById('bv-price-note').textContent = svc.priceNote;
   // Materials (only where the live site prices materials)
   document.getElementById('bv-materials-panel').style.display = svc.materials ? '' : 'none';
@@ -823,7 +811,7 @@ document.getElementById('bv-confirm3').addEventListener('click', function(){
   if (!state.phone) { alert('Please enter your phone number.'); return; }
   if (!state.address) { alert('Please enter your address.'); return; }
   var s = state.svc, rate = currentRate();
-  var total = rate == null ? 'Price on request — to be confirmed on WhatsApp'
+  var total = rate == null ? 'Call/WhatsApp for price — to be confirmed on WhatsApp'
     : money(state.hours * state.pros * rate + ((s.materials && state.materials) ? s.materials : 0));
   var lines = [
     'Hello Aljory Cleaning, I would like to book a service.',
